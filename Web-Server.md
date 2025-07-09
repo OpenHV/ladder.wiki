@@ -60,3 +60,17 @@ Requires
 ```sh
 docker restart ladder
 ```
+
+### Cron
+To automate, add the following to `crontab -e`:
+
+```cron
+# update databases every minute
+* * * * * docker exec -it ladder venv/bin/openhv-ladder -d instance/db-hv-all.sqlite3 /replays
+* * * * * docker exec -it ladder venv/bin/openhv-ladder -d instance/db-hv-2m.sqlite3 -p 2m /replays
+
+# update player profiles
+@daily docker exec -it ladder rm -f instance/*.sqlite3
+```
+
+This will update the database every minute with new games played. Every day, we remove the cached databases so that the next update causes a full reconstruction of the databases. Player information is updated less frequently to reduce load on the OpenRA user account service.
