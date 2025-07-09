@@ -65,12 +65,15 @@ docker restart ladder_webserver
 To automate, add the following to `crontab -e`:
 
 ```cron
+# don't log into local mailbox
+MAILTO=''
+
 # update databases every minute
-* * * * * docker exec -it ladder_webserver venv/bin/openhv-ladder -d instance/db-hv-all.sqlite3 /replays
-* * * * * docker exec -it ladder_webserver venv/bin/openhv-ladder -d instance/db-hv-2m.sqlite3 -p 2m /replays
+* * * * * docker exec ladder_webserver venv/bin/openhv-ladder -d instance/db-hv-all.sqlite3 /replays > $HOME/logs/db-hv-all.log 2>&1
+* * * * * docker exec ladder_webserver venv/bin/openhv-ladder -d instance/db-hv-2m.sqlite3 -p 2m /replays > $HOME/logs/db-hv-2m.log 2>&1
 
 # update player profiles
-@daily docker exec -it ladder rm -f instance/*.sqlite3
+@daily docker exec ladder_webserver rm -f instance/*.sqlite3 > $HOME/logs/db-purge.log 2>&1
 ```
 
 This will update the database every minute with new games played. Every day, we remove the cached databases so that the next update causes a full reconstruction of the databases. Player information is updated less frequently to reduce load on the OpenRA user account service.
