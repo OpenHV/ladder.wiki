@@ -12,7 +12,7 @@ docker build -t openhv/ladder:latest -f Dockerfile .
 Run the ladder web service with the following commands:
 
 ```sh
-docker run --name ladder -dit -p 8001:8000 -v $HOME/.config/openra/Replays/:/replays/:ro openhv/ladder:latest
+docker run --name ladder_webserver -dit -p 8001:8000 -v $HOME/.config/openra/Replays/:/replays/:ro openhv/ladder:latest
 ```
 
 Starts at http://127.0.0.1:8001
@@ -52,13 +52,13 @@ To update the database files, you can use `docker exec` as follows for the
 `ladder` container:
 
 ```sh
-docker exec -it ladder venv/bin/openhv-ladder -d instance/db-hv-all.sqlite3 /replays
-docker exec -it ladder venv/bin/openhv-ladder -d instance/db-hv-2m.sqlite3 -p 2m /replays
+docker exec -it ladder_webserver venv/bin/openhv-ladder -d instance/db-hv-all.sqlite3 /replays
+docker exec -it ladder_webserver venv/bin/openhv-ladder -d instance/db-hv-2m.sqlite3 -p 2m /replays
 ```
 
 Requires
 ```sh
-docker restart ladder
+docker restart ladder_webserver
 ```
 
 ### Cron
@@ -66,8 +66,8 @@ To automate, add the following to `crontab -e`:
 
 ```cron
 # update databases every minute
-* * * * * docker exec -it ladder venv/bin/openhv-ladder -d instance/db-hv-all.sqlite3 /replays
-* * * * * docker exec -it ladder venv/bin/openhv-ladder -d instance/db-hv-2m.sqlite3 -p 2m /replays
+* * * * * docker exec -it ladder_webserver venv/bin/openhv-ladder -d instance/db-hv-all.sqlite3 /replays
+* * * * * docker exec -it ladder_webserver venv/bin/openhv-ladder -d instance/db-hv-2m.sqlite3 -p 2m /replays
 
 # update player profiles
 @daily docker exec -it ladder rm -f instance/*.sqlite3
