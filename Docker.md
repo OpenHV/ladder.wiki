@@ -4,22 +4,19 @@ The following instructions only cover the Ladder and tournament website services
 
 ### Run
 
-Export the path to your replay directory into the environment variable
-`REPLAY_DIRECTORY`. Then run the RAGL or Ladder web service with the following
-commands:
+Run the ladder web service with the following commands:
 
 ```sh
-export REPLAY_DIRECTORY=$HOME/.config/openra/Replays/
-docker run --name ladder -dit -p 8001:8000 -v $REPLAY_DIRECTORY:/replays/:ro openhv/ladder:latest
+docker run --name ladder -dit -p 8001:8000 -v $HOME/.config/openra/Replays/:/replays/:ro openhv/ladder:latest
 ```
 
 Starts at http://127.0.0.1:8001
 
-### Update database
-
+### Database
 To update the database files, you can use `docker exec` as follows for the
 `ladder` container:
 
 ```sh
 docker exec -it ladder venv/bin/openhv-ladder -d instance/db-hv-all.sqlite3 /replays
+docker exec -it ladder venv/bin/openhv-ladder -d instance/db-hv-2m.sqlite3 -p 2m /replays
 ```
