@@ -1,3 +1,3 @@
-See [architecture](https://github.com/OpenHV/ladder/wiki/Architecture) for a general overview and [setup](https://github.com/OpenHV/ladder/wiki/Setup) for a suggestion on how to deploy this manually. Alternatively, use [Docker](https://github.com/OpenHV/ladder/wiki/Docker) to orchestrate.
+See [architecture](https://github.com/OpenHV/ladder/wiki/Architecture) for a general overview and [setup](https://github.com/OpenHV/ladder/wiki/Setup) for a suggestion on how to deploy this with Docker.
 
 This is based on [suhrm1/oraladder](https://github.com/suhrm1/oraladder) which in turn was initially developed at [ubitux/oraladder](https://github.com/ubitux/oraladder) using the replay metadata and user profiles from [OpenRA](https://github.com/OpenRA/OpenRA).
