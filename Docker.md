@@ -15,6 +15,11 @@ Run the ladder web service with the following commands:
 docker run --name ladder -dit -p 8001:8000 -v $HOME/.config/openra/Replays/:/replays/:ro openhv/ladder:latest
 ```
 
+Requires
+```sh
+docker restart ladder
+```
+
 Starts at http://127.0.0.1:8001
 
 ### Database
