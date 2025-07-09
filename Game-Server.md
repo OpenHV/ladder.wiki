@@ -10,7 +10,7 @@ PORT=1235
 docker run -dit \
     -p $PORT:$PORT \
     -e TZ=UTC \
-    -v $HOME/gameserver/motd.txt:/root/.config/openra/motd.txt \
+    -v $HOME/gameservers/motd.txt:/root/.config/openra/motd.txt \
     -v $HOME/.config/openra/Replays/hv/$RELEASE/:/root/.config/openra/Replays/hv/$RELEASE/ \
     --restart always \
     --name ladder_gameserver \
