@@ -10,6 +10,7 @@ PORT=1235
 docker run -dit \
     -p $PORT:$PORT \
     -e TZ=UTC \
+    -v $HOME/gameserver/motd.txt:/root/.config/openra/motd.txt \
     -v $HOME/.config/openra/Replays/hv/$RELEASE/:/root/.config/openra/Replays/hv/$RELEASE/ \
     --restart always \
     --name ladder_gameserver \
@@ -19,4 +20,13 @@ docker run -dit \
     "Server.EnableSingleplayer=False" \
     "Server.RecordReplays=True" \
     "Server.ListenPort=$PORT"
+```
+
+with the following Message of the Day file:
+```
+Welcome to the competitive 1v1 ladder server!
+
+This server is linked to ladder.openhv.net. The next game played here will be
+recorded and made available publicly, and the ranking of the players updated
+accordingly.
 ```
