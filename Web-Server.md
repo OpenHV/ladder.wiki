@@ -17,6 +17,36 @@ docker run --name ladder -dit -p 8001:8000 -v $HOME/.config/openra/Replays/:/rep
 
 Starts at http://127.0.0.1:8001
 
+#### Reverse Proxy
+Using [Nginx](https://github.com/nginx) we can redirect traffic with the following `/etc/nginx/nginx.conf`:
+
+```nginx
+worker_processes  1;
+
+events {
+    worker_connections  1024;
+}
+
+http {
+    include       mime.types;
+    default_type  application/octet-stream;
+
+    server {
+        listen 80;
+        server_name  ladder.openhv.net;
+
+        location / {
+            proxy_pass http://127.0.0.1:8001;
+            proxy_redirect off;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+        }
+    }
+}
+```
+
 ### Database
 To update the database files, you can use `docker exec` as follows for the
 `ladder` container:
