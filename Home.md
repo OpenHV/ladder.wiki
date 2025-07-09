@@ -1,1 +1,3 @@
-Welcome to the ladder wiki!
+See [architecture](https://github.com/OpenHV/ladder/wiki/Architecture) for a general overview and [setup](https://github.com/OpenHV/ladder/wiki/Setup) for a suggestion on how to deploy this manually. Alternatively use [Docker](https://github.com/OpenHV/ladder/wiki/Docker) to orchestrate.
+
+This is based on https://github.com/suhrm1/oraladder which in turn was initially developed at https://github.com/ubitux/oraladder
