@@ -2,6 +2,11 @@ The entire architecture can be set up in a containerized environment using [Dock
 
 The following instructions only cover the Ladder and tournament website services. If you want to run an OpenHV game server with additional convenience features, check out the [game server docs](https://github.com/OpenHV/ladder/wiki/Game-Server).
 
+### Build
+```sh
+docker build -t openhv/ladder:latest -f Dockerfile .
+```
+
 ### Run
 
 Run the ladder web service with the following commands:
