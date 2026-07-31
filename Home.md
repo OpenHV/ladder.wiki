@@ -1,4 +1,4 @@
-See [architecture](https://github.com/OpenHV/ladder/wiki/Architecture) for a general overview and [setup](https://github.com/OpenHV/ladder/wiki/Setup) for a suggestion on how to deploy this with Docker.
+See [architecture](https://github.com/OpenHV/ladder/wiki/Architecture) for a general overview and [setup](https://github.com/OpenHV/ladder/wiki/Setup) for a suggestion on how to deploy this with Docker. The website can be [configured](https://github.com/OpenHV/ladder/tree/main/web) with environmental variables  that define seasons as in competition periods.
 
 ----
 
